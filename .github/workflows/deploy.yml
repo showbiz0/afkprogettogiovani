@@ -38,9 +38,35 @@ jobs:
           log-level: verbose
           timeout: 120000
 
-      # The host sometimes resets the FTP data connection; retry once.
-      - name: Deploy to FTP Server (retry)
+      # The host often resets the FTP data connection; retry up to twice more,
+      # waiting a bit before each attempt.
+      - name: Wait before retry 1
         if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+
+      - name: Deploy to FTP Server (retry 1)
+        id: retry1
+        if: steps.deploy.outcome == 'failure'
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: ${{ secrets.FTP_PORT || 21 }}
+          protocol: ${{ secrets.FTP_PROTOCOL || 'ftp' }}
+          local-dir: ./dist/
+          server-dir: /httpdocs/
+          dangerous-clean-slate: false
+          log-level: verbose
+          timeout: 120000
+
+      - name: Wait before retry 2
+        if: steps.retry1.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy to FTP Server (retry 2)
+        if: steps.retry1.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}

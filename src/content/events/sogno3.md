@@ -3,7 +3,7 @@ title: 'Sogno - Replica'
 text: 'Abbiamo presentato, sul palco del Teatro Tresartes di Vittuone, la replica del nostro spettacolo ’Sogno’, ispirato alla commedia Shakesperiana ’Sogno di una Notte di Mezza Estate’'
 date: 2026-10-24
 place: 'Teatro Tresartes, Vittuone'
-image: '/events/sogno-3.jpg'
+image: '/events/sogno-3.webp'
 ---
 
 ![1](../../assets/events/sogno-3/1.jpg)

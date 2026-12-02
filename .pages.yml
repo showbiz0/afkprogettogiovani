@@ -4,6 +4,45 @@ media:
   extensions: [jpg, jpeg, png, webp]
 
 content:
+  - name: upcoming
+    label: Prossimo evento
+    type: file
+    path: src/content/upcoming/next.yml
+    format: yaml
+    fields:
+      - name: enabled
+        label: Mostra il prossimo evento (se spento appare "novità in arrivo")
+        type: boolean
+      - name: title
+        label: Titolo
+        type: string
+      - name: text
+        label: Descrizione
+        type: text
+      - name: url
+        label: Link per prenotare
+        type: string
+      - name: date1
+        label: Data e ora (es. Sabato 24 Ottobre, 20:30)
+        type: string
+      - name: date2
+        label: Seconda data (facoltativa)
+        type: string
+      - name: date3
+        label: Terza data (facoltativa)
+        type: string
+      - name: place
+        label: Luogo
+        type: string
+      - name: image
+        label: Locandina
+        type: image
+        options:
+          path: src/assets/events/uploads
+      - name: alt
+        label: Descrizione della locandina (per chi non vede l'immagine)
+        type: string
+
   - name: events
     label: Eventi
     type: collection

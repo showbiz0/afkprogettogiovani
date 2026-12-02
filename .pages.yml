@@ -1,0 +1,42 @@
+media:
+  input: src/assets/events/uploads
+  output: ../../assets/events/uploads
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: events
+    label: Eventi
+    type: collection
+    path: src/content/events
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, place]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Titolo
+        type: string
+        required: true
+      - name: date
+        label: Data
+        type: date
+        required: true
+      - name: place
+        label: Luogo
+        type: string
+        required: true
+      - name: text
+        label: Descrizione
+        type: text
+        required: true
+      - name: gallery
+        label: Foto (la prima è la copertina)
+        type: image
+        list:
+          min: 1
+        required: true

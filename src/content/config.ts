@@ -6,7 +6,7 @@ const eventsCollection = defineCollection({
     schema: ({ image }) => z.object({
         title: z.string(),
         text: z.string(),
-        date: z.date(),
+        date: z.coerce.date(),
         place: z.string(),
         gallery: z.array(image()).default([])
     })

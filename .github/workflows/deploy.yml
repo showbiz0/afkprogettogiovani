@@ -37,13 +37,6 @@ jobs:
           mkdir -p ~/.ssh
           printf '%s\n' "$SFTP_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          echo "--- where does the SFTP login land? ---"
-          lftp -c "
-            set sftp:connect-program 'ssh -a -x -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new';
-            open -u $SFTP_USER, sftp://$SFTP_HOST:$SFTP_PORT;
-            pwd;
-            ls;
-          "
           lftp -c "
             set cmd:fail-exit yes;
             set net:max-retries 5;

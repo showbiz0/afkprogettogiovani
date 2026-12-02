@@ -32,7 +32,7 @@ jobs:
           SFTP_USER: ${{ secrets.SFTP_USER }}
           SFTP_PORT: ${{ secrets.SFTP_PORT || 22 }}
           SFTP_KEY: ${{ secrets.SFTP_KEY }}
-          REMOTE_DIR: .
+          REMOTE_DIR: httpdocs
         run: |
           mkdir -p ~/.ssh
           printf '%s\n' "$SFTP_KEY" > ~/.ssh/deploy_key
@@ -45,12 +45,15 @@ jobs:
             ls;
           "
           lftp -c "
+            set cmd:fail-exit yes;
             set net:max-retries 5;
             set net:reconnect-interval-base 5;
             set sftp:connect-program 'ssh -a -x -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new';
             open -u $SFTP_USER, sftp://$SFTP_HOST:$SFTP_PORT;
+            cd $REMOTE_DIR;
+            pwd;
             mirror --reverse --delete --parallel=4 --verbose \
               --exclude-glob .well-known/ \
               --exclude-glob cgi-bin/ \
-              ./dist $REMOTE_DIR
+              ./dist .
           "

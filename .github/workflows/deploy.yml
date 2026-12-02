@@ -1,4 +1,4 @@
-name: Build and Deploy to FTP
+name: Build and Deploy via SFTP
 
 on:
   push:
@@ -12,8 +12,9 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    name: Build & FTP Deploy
+    name: Build & SFTP Deploy
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -22,60 +23,27 @@ jobs:
       - name: Build AstroJS website
         uses: withastro/action@v6
 
-      - name: Deploy to FTP Server
-        id: deploy
-        continue-on-error: true
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: ${{ secrets.FTP_PORT || 21 }}
-          protocol: ${{ secrets.FTP_PROTOCOL || 'ftp' }}
-          local-dir: ./dist/
-          server-dir: /httpdocs/
-          dangerous-clean-slate: false
-          log-level: verbose
-          timeout: 120000
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
 
-      # The host often resets the FTP data connection; retry up to twice more,
-      # waiting a bit before each attempt.
-      - name: Wait before retry 1
-        if: steps.deploy.outcome == 'failure'
-        run: sleep 30
-
-      - name: Deploy to FTP Server (retry 1)
-        id: retry1
-        if: steps.deploy.outcome == 'failure'
-        continue-on-error: true
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: ${{ secrets.FTP_PORT || 21 }}
-          protocol: ${{ secrets.FTP_PROTOCOL || 'ftp' }}
-          local-dir: ./dist/
-          server-dir: /httpdocs/
-          dangerous-clean-slate: false
-          log-level: verbose
-          timeout: 120000
-
-      - name: Wait before retry 2
-        if: steps.retry1.outcome == 'failure'
-        run: sleep 60
-
-      - name: Deploy to FTP Server (retry 2)
-        if: steps.retry1.outcome == 'failure'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: ${{ secrets.FTP_PORT || 21 }}
-          protocol: ${{ secrets.FTP_PROTOCOL || 'ftp' }}
-          local-dir: ./dist/
-          server-dir: /httpdocs/
-          dangerous-clean-slate: false
-          log-level: verbose
-          timeout: 120000
+      - name: Deploy over SFTP
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT || 22 }}
+          SFTP_KEY: ${{ secrets.SFTP_KEY }}
+          REMOTE_DIR: /httpdocs
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SFTP_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          lftp -c "
+            set net:max-retries 5;
+            set net:reconnect-interval-base 5;
+            set sftp:connect-program 'ssh -a -x -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new';
+            open -u $SFTP_USER, sftp://$SFTP_HOST:$SFTP_PORT;
+            mirror --reverse --delete --parallel=4 --verbose \
+              --exclude-glob .well-known/ \
+              --exclude-glob cgi-bin/ \
+              ./dist $REMOTE_DIR
+          "

@@ -1,6 +1,7 @@
 ---
 const { frontmatter } = Astro.props;
 
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import PageTitle from '../components/PageTitle.astro';
 ---
@@ -12,7 +13,11 @@ import PageTitle from '../components/PageTitle.astro';
                 <h2>{frontmatter.title.toUpperCase()}</h2>
                 <p>{frontmatter.date.toLocaleDateString("it-it", {day: "numeric", month: "long", year: "numeric"})} - {frontmatter.place}</p>
                 <p>{frontmatter.text}</p>
-                <slot />
+                <p>
+                    {frontmatter.gallery.map((photo, i) => (
+                        <Image src={photo} alt={`${frontmatter.title} - foto ${i + 1}`} />
+                    ))}
+                </p>
         </section>
     </main>
 </Layout>

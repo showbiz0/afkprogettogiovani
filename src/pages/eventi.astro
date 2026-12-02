@@ -5,10 +5,13 @@ import EventCard from "../components/EventCard.astro";
 import PastEventCard from "../components/PastEventCard.astro";
 import Grid from "../components/Grid.astro";
 import { getCollection } from "astro:content";
+import { getImage } from "astro:assets";
 
 import sogno3Locandina from "../assets/events/sogno-3/locandina.png"
 
 const events = (await getCollection("events")).sort((a, b) => Number(b.data.date) - Number(a.data.date));
+
+const covers = await Promise.all(events.map((event) => getImage({ src: event.data.gallery[0], width: 800 })));
 ---
 
 <Layout title="Eventi - AFK Progetto Giovani">
@@ -31,14 +34,14 @@ const events = (await getCollection("events")).sort((a, b) => Number(b.data.date
             <h2>EVENTI PASSATI</h2>
             <Grid>
                 {
-                    events.map((event) => (
+                    events.map((event, i) => (
                         <PastEventCard
                             url={`/events/${event.slug}`}
                             title={event.data.title}
                             text={event.data.text.length > 75 ? event.data.text.slice(0, 75) + "..." : event.data.text}
                             date={event.data.date.toLocaleDateString("it-it", {day: "numeric", month: "long", year: "numeric"})}
                             place={event.data.place}
-                            img={event.data.image}
+                            img={covers[i].src}
                         />
                     ))
                 }

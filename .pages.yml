@@ -1,6 +1,6 @@
 media:
-  input: src/assets/events/uploads
-  output: ../../assets/events/uploads
+  input: src/assets/events
+  output: ../../assets/events
   extensions: [jpg, jpeg, png, webp]
 
 content:
@@ -37,6 +37,8 @@ content:
       - name: gallery
         label: Foto (la prima è la copertina)
         type: image
+        options:
+          path: src/assets/events/uploads
         list:
           min: 1
         required: true

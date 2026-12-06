@@ -1,0 +1,19 @@
+subtitle: 'Tutti i nostri link utili!'
+cover: '../../assets/links/copertina.jpg'
+featured: []
+links:
+  - title: 'Sito Web'
+    url: 'https://www.afkprogettogiovani.it/'
+    icon: website
+  - title: 'Instagram'
+    url: 'https://www.instagram.com/afk_progettogiovani/'
+    icon: instagram
+  - title: 'Facebook'
+    url: 'https://www.facebook.com/AFKProgettoGiovani/'
+    icon: facebook
+  - title: 'YouTube'
+    url: 'https://www.youtube.com/channel/UC4seJ5X99CnFXaUodTRskow'
+    icon: youtube
+  - title: 'TikTok'
+    url: 'https://www.tiktok.com/@afk_progettogiovani'
+    icon: tiktok

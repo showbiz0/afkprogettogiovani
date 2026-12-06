@@ -1,0 +1,240 @@
+---
+// Link in bio page (replaces Beacons). Content: Pages CMS → "Link in bio" (src/content/links/links.yml).
+// The next event from "Prossimo evento" appears on top automatically while it's switched on.
+import Layout from "../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
+import { icon } from "../icons";
+import logo from "../assets/logo-transparent.png";
+
+const page = (await getEntry("links", "links"))?.data;
+const next = (await getEntry("upcoming", "next"))?.data;
+
+const ICONS = {
+    website: "fa-solid fa-globe",
+    instagram: "fa-brands fa-instagram",
+    facebook: "fa-brands fa-facebook",
+    youtube: "fa-brands fa-youtube",
+    tiktok: "fa-brands fa-tiktok",
+    whatsapp: "fa-brands fa-whatsapp",
+    email: "fa-solid fa-envelope",
+    ticket: "fa-solid fa-ticket",
+    link: "fa-solid fa-link",
+} as const;
+
+// Same rule as the home page (UpcomingEvent): only if switched on and complete.
+const showNext = next?.enabled && next.title && next.text && next.url && next.date1 && next.place && next.image;
+const featured = page?.featured ?? [];
+const links = page?.links ?? [];
+---
+
+<Layout
+    title="Link - AFK Progetto Giovani"
+    description="Tutti i link di AFK Progetto Giovani: prossimi spettacoli, sito, Instagram, Facebook, YouTube e TikTok."
+    bare
+>
+    <main class="page">
+        <header>
+            {page?.cover && (
+                <Image class="cover" src={page.cover} alt="" width={800} loading="eager" />
+            )}
+            <Image class="logo" src={logo} alt="" width={200} loading="eager" />
+            <h1>AFK PROGETTO GIOVANI</h1>
+            {page?.subtitle && <p>{page.subtitle}</p>}
+        </header>
+
+        <ul>
+            {showNext && (
+                <li>
+                    <a class="event" href={next.url}>
+                        <Image class="poster" src={next.image!} alt="" width={200} />
+                        <span class="event-text">
+                            <span class="label">Prossimo evento</span>
+                            <span class="event-title">{next.title}</span>
+                            <span class="bold">{next.date1}</span>
+                            <span>{next.place}</span>
+                        </span>
+                        <span class="chevron" set:html={icon("fa-solid fa-chevron-right")} />
+                    </a>
+                </li>
+            )}
+            {featured.map((item) => (
+                <li>
+                    <a class="button featured bold" href={item.url}>
+                        {item.image
+                            ? <Image class="side" src={item.image} alt="" width={96} />
+                            : <span class="side" />}
+                        <span class="text">
+                            {item.title}
+                            {item.subtitle && <span class="sub">{item.subtitle}</span>}
+                        </span>
+                        <span class="side" />
+                    </a>
+                </li>
+            ))}
+            {links.map((item) => (
+                <li>
+                    <a class="button bold" href={item.url}>
+                        <span class="side" set:html={icon(ICONS[item.icon])} />
+                        <span class="text">{item.title}</span>
+                        <span class="side" />
+                    </a>
+                </li>
+            ))}
+        </ul>
+
+        <footer>
+            <a href="/">afkprogettogiovani.it</a> · <a href="/privacy/">Privacy</a>
+        </footer>
+    </main>
+</Layout>
+
+<style>
+    .page {
+        --radius: 0.875rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        max-width: 30rem;
+        min-height: 100vh;
+        box-sizing: border-box;
+        margin: 0 auto; /* no site menu on this page */
+        padding: 1.25rem 1rem 2rem;
+    }
+
+    /* Header: cover, logo, name */
+    header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        text-align: center;
+    }
+    .cover {
+        width: 100%;
+        max-width: 100%;
+        aspect-ratio: 2 / 1;
+        object-fit: cover;
+        border-radius: var(--radius);
+    }
+    .logo {
+        width: 6.5rem;
+        margin-top: -3.5rem;
+        border-radius: 0;
+    }
+    h1 {
+        color: var(--pink-9);
+        font-size: 1.375rem;
+    }
+
+    ul {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    /* Link buttons: icon on the left, text centred, like most link-in-bio pages */
+    .button {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: 3.5rem;
+        padding: 0.5rem 0.75rem;
+        box-sizing: border-box;
+        border: 2px solid var(--pink-5);
+        border-radius: var(--radius);
+        background: var(--white-3);
+        color: var(--black-1);
+        transition: transform 150ms, border-color 150ms;
+    }
+    /* Hover: lift a little and darken the outline, no colour change */
+    .button:hover, .event:hover {
+        transform: translateY(-2px);
+        border-color: var(--pink-8);
+    }
+    .side {
+        flex: none;
+        width: 2.25rem;
+        font-size: 1.5rem;
+        color: var(--pink-5);
+        text-align: center;
+    }
+    img.side {
+        height: 2.25rem;
+        object-fit: cover;
+        border-radius: 0.375rem;
+    }
+    .text {
+        flex: 1;
+        text-align: center;
+    }
+    .sub {
+        display: block;
+        font-weight: 400;
+        font-size: 0.875rem;
+    }
+    /* Extra highlighted links: a soft pink fill, less loud than the event */
+    .featured {
+        background: var(--pink-3);
+    }
+
+    /* Next event: poster and details in one tappable card */
+    /* Next event: the main call to action, filled with the site's pink */
+    .event {
+        display: flex;
+        align-items: center;
+        gap: 0.875rem;
+        padding: 0.625rem 0.875rem 0.625rem 0.625rem;
+        border: 2px solid var(--pink-5);
+        border-radius: var(--radius);
+        background: var(--pink-5);
+        color: var(--white-1);
+        transition: transform 150ms, border-color 150ms;
+    }
+    .poster {
+        flex: none;
+        width: 5.5rem;
+        height: 7.5rem;
+        object-fit: cover;
+        border-radius: 0.5rem;
+    }
+    .event-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        flex: 1;
+        gap: 0.2rem;
+        font-size: 0.9375rem;
+    }
+    .label {
+        font-size: 0.875rem;
+    }
+    .event-title {
+        font-family: 'Russo One';
+        font-size: 1.25rem;
+        line-height: 1.2;
+    }
+    .chevron {
+        flex: none;
+        font-size: 1.125rem;
+    }
+
+    footer {
+        margin-top: auto;
+        text-align: center;
+        font-family: Lato;
+        font-size: 0.875rem;
+    }
+    footer a {
+        font-size: inherit;
+        text-decoration: underline;
+    }
+
+    a:focus-visible {
+        outline: 3px solid var(--pink-9);
+        outline-offset: 2px;
+    }
+</style>

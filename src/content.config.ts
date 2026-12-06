@@ -43,9 +43,32 @@ const testimonialsCollection = defineCollection({
         })).default([])
     })
 });
+// The /link/ page (link in bio). The next event, when switched on, is added on top automatically.
+const LINK_ICONS = ['website', 'instagram', 'facebook', 'youtube', 'tiktok', 'whatsapp', 'email', 'ticket', 'link'] as const;
+const linksCollection = defineCollection({
+    loader: glob({ pattern: 'links.yml', base: './src/content/links' }),
+    schema: ({ image }) => z.object({
+        subtitle: z.string().optional(),
+        cover: image().optional(),
+        // Special links shown right after the next event (e.g. a form, a fundraiser).
+        featured: z.array(z.object({
+            title: z.string(),
+            subtitle: z.string().optional(),
+            url: z.string(),
+            image: image().optional(),
+        })).nullish().transform((items) => items ?? []),
+        // The usual links (website, socials...).
+        links: z.array(z.object({
+            title: z.string(),
+            url: z.string(),
+            icon: z.enum(LINK_ICONS).catch('link'),
+        })).nullish().transform((items) => items ?? []),
+    })
+});
 // Export a single `collections` object to register your collection(s)
 export const collections = {
     events: eventsCollection,
     upcoming: upcomingCollection,
     testimonials: testimonialsCollection,
+    links: linksCollection,
 };

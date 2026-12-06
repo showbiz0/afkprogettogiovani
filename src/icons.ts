@@ -16,7 +16,18 @@ import {
     faMasksTheater,
     faPeopleGroup,
     faXmark,
+    faGlobe,
+    faEnvelope,
+    faTicket,
+    faLink,
 } from '@fortawesome/free-solid-svg-icons';
+import {
+    faInstagram,
+    faFacebook,
+    faYoutube,
+    faTiktok,
+    faWhatsapp,
+} from '@fortawesome/free-brands-svg-icons';
 import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 
 const icons: Record<string, IconDefinition> = {
@@ -34,6 +45,15 @@ const icons: Record<string, IconDefinition> = {
     'fa-solid fa-masks-theater': faMasksTheater,
     'fa-solid fa-people-group': faPeopleGroup,
     'fa-solid fa-xmark': faXmark,
+    'fa-solid fa-globe': faGlobe,
+    'fa-solid fa-envelope': faEnvelope,
+    'fa-solid fa-ticket': faTicket,
+    'fa-solid fa-link': faLink,
+    'fa-brands fa-instagram': faInstagram,
+    'fa-brands fa-facebook': faFacebook,
+    'fa-brands fa-youtube': faYoutube,
+    'fa-brands fa-tiktok': faTiktok,
+    'fa-brands fa-whatsapp': faWhatsapp,
 };
 
 export function icon(name: string): string {

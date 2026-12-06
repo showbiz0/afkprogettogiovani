@@ -23,6 +23,8 @@ const {
     // Extra structured data (schema.org) for this page.
     jsonLd,
     noindex = false,
+    // Without the site menu, footer and photo viewer (used by the /link/ page).
+    bare = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -88,10 +90,10 @@ const structuredData = [organization, ...(jsonLd ? [jsonLd] : [])];
         <Analytics />
     </head>
     <body>
-        <Header />
-        <Lightbox />
+        {!bare && <Header />}
+        {!bare && <Lightbox />}
         <slot />
-        <Footer />
+        {!bare && <Footer />}
     </body>
 </html>
 <style is:global>

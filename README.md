@@ -28,6 +28,9 @@ La configurazione è in `.pages.yml`. Ogni modifica fatta dal CMS è un commit s
 | Eventi | `src/content/events/*.md` | /eventi e pagine dei singoli eventi |
 | Dicono di noi | `src/content/testimonials/list.yml` | /dicono-di-noi |
 | QR code | `public/qrcode/destination.json` | Dove porta www.afkprogettogiovani.it/qrcode |
+| Link in bio | `src/content/links/links.yml` | www.afkprogettogiovani.it/link/ (link nella bio di Instagram) |
+
+La pagina /link/ mostra in alto il "Prossimo evento" quando è attivo, poi i "Link in evidenza" e infine i "Link fissi".
 
 ## Statistiche (Matomo)
 

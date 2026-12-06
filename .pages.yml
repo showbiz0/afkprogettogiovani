@@ -9,6 +9,11 @@ media:
     input: src/assets/testimonials
     output: ../../assets/testimonials
     extensions: [jpg, jpeg, png, webp]
+  - name: links
+    label: Immagini "Link in bio"
+    input: src/assets/links
+    output: ../../assets/links
+    extensions: [jpg, jpeg, png, webp]
 
 content:
   - name: upcoming
@@ -140,3 +145,79 @@ content:
         pattern:
           regex: '^https?://\S+$'
           message: Inserisci un link completo, che inizi con https://
+
+  - name: links
+    label: Link in bio
+    type: file
+    path: src/content/links/links.yml
+    format: yaml
+    fields:
+      - name: subtitle
+        label: Sottotitolo (sotto "AFK Progetto Giovani")
+        type: string
+      - name: cover
+        label: Foto di copertina
+        type: image
+        options:
+          media: links
+      - name: featured
+        label: Link in evidenza (in alto, dopo il prossimo evento se è attivo)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+        fields:
+          - name: title
+            label: Titolo
+            type: string
+            required: true
+          - name: subtitle
+            label: Sottotitolo (facoltativo)
+            type: string
+          - name: url
+            label: Link
+            type: string
+            required: true
+            pattern:
+              regex: '^(https?://|mailto:)\S+$'
+              message: Inserisci un link completo, che inizi con https://
+          - name: image
+            label: Immagine (facoltativa)
+            type: image
+            options:
+              media: links
+      - name: links
+        label: Link fissi (sito, social...)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+        fields:
+          - name: title
+            label: Titolo
+            type: string
+            required: true
+          - name: url
+            label: Link
+            type: string
+            required: true
+            pattern:
+              regex: '^(https?://|mailto:)\S+$'
+              message: Inserisci un link completo, che inizi con https://
+          - name: icon
+            label: Icona
+            type: select
+            required: true
+            options:
+              values:
+                - { value: website, label: Sito web }
+                - { value: instagram, label: Instagram }
+                - { value: facebook, label: Facebook }
+                - { value: youtube, label: YouTube }
+                - { value: tiktok, label: TikTok }
+                - { value: whatsapp, label: WhatsApp }
+                - { value: email, label: Email }
+                - { value: ticket, label: Biglietti }
+                - { value: link, label: Link generico }

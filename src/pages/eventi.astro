@@ -25,7 +25,7 @@ const covers = await Promise.all(events.map((event) => getImage({ src: event.dat
                 {
                     events.map((event, i) => (
                         <PastEventCard
-                            url={`/events/${event.slug}/`}
+                            url={`/events/${event.id}/`}
                             title={event.data.title}
                             text={event.data.text.length > 75 ? event.data.text.slice(0, 75) + "..." : event.data.text}
                             date={event.data.date.toLocaleDateString("it-it", {day: "numeric", month: "long", year: "numeric"})}

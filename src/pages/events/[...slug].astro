@@ -5,7 +5,7 @@ import Event from '../../layouts/Event.astro';
 export async function getStaticPaths() {
     const eventEntries = await getCollection('events');
     return eventEntries.map(entry => ({
-        params: { slug: entry.slug }, props: { entry },
+        params: { slug: entry.id }, props: { entry },
     }));
 }
 

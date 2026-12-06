@@ -12,7 +12,7 @@ import { Image } from 'astro:assets';
             <Image src={img} alt={alt} />
         </div>
     }
-    <h5>{title}</h5>
+    <h3>{title}</h3>
     <p>{text}</p>
     <ButtonLink url={url} text="Leggi tutto" icon="fa-solid fa-book" newtab />
 </div>
@@ -36,14 +36,20 @@ import { Image } from 'astro:assets';
         max-height: 100%;
         border-radius: 0;
     }
-    h5 {
+    /* An h3 for the page outline, sized like the old h5. */
+    h3 {
         align-self: flex-start;
+        text-align: left;
         color: #000000;
+        font-size: 1.125rem;
     }
     
     @media screen and (min-width: 1000px) {
         .testimonials-card {
             padding: var(--space-s);
+        }
+        h3 {
+            font-size: 1.625rem;
         }
     }
 </style>

@@ -5,6 +5,8 @@ Sito dell'associazione, fatto con [Astro](https://astro.build) e generato come s
 
 ## Sviluppo
 
+Serve Node.js 22.23.4 o più recente (Astro 7).
+
 ```bash
 npm install
 npm run dev      # sito in locale su http://localhost:4321

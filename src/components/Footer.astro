@@ -1,6 +1,6 @@
 <footer>
-    <h5>©2026 AFK PROGETTO GIOVANI</h5>
-    <h6>C.F. 93556160153</h6>
+    <p class="name">©2026 AFK PROGETTO GIOVANI</p>
+    <p class="cf">C.F. 93556160153</p>
     <a class="privacy" href="/privacy/">Privacy Policy</a>
     <p class="credits">
         Codice di Samuele Max<br/>
@@ -20,8 +20,26 @@
         background: var(--white-3);
         text-align: center;
     }
-    footer h5, h6 {
+    /* Paragraphs, not headings: styled like the old h5 and h6. */
+    .name, .cf {
+        font-family: 'Russo One';
         color: var(--pink-9);
+    }
+    .name {
+        font-size: 1.125rem;
+        line-height: 120%;
+    }
+    .cf {
+        font-size: 1rem;
+        line-height: 140%;
+    }
+    @media screen and (min-width: 1000px) {
+        .name {
+            font-size: 1.625rem;
+        }
+        .cf {
+            font-size: 1.4375rem;
+        }
     }
     .credits, .credits a {
         color: var(--pink-8);

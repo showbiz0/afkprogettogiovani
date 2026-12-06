@@ -6,7 +6,7 @@ const { url, title, text, date, place, img } = Astro.props
 
 <div class="card">
     <div class="info">
-        <h4>{title}</h4>
+        <h3 class="title">{title}</h3>
         <p class="italic bold">{date} - {place}</p>
         <p>{text}</p>
         <ButtonLink url={url} text="Guarda le foto" />
@@ -14,6 +14,16 @@ const { url, title, text, date, place, img } = Astro.props
 </div>
 
 <style define:vars={{img: `url('${img}')`}}>
+    /* An h3 for the page outline, styled like the old h4. */
+    .title {
+        color: var(--pink-8);
+        font-size: 1.188rem;
+    }
+    @media screen and (min-width: 1000px) {
+        .title {
+            font-size: 1.8125rem;
+        }
+    }
     .card {
         display: flex;
         flex-direction: column;

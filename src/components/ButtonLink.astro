@@ -3,7 +3,7 @@ import { icon } from '../icons';
 const { url, text, icon: iconName = "fa-solid fa-chevron-right", newtab = false } = Astro.props;
 ---
 
-<a class="bold" href={url} target={newtab && '_blank'} rel={newtab && 'noopener noreferrer'}>
+<a class="bold" href={url} target={newtab ? '_blank' : undefined} rel={newtab ? 'noopener noreferrer' : undefined}>
     {text} <i class={iconName} set:html={icon(iconName)}></i>
 </a>
 

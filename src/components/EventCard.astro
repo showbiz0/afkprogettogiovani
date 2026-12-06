@@ -9,7 +9,7 @@ import TextImage from './TextImage.astro';
 import FeaturedBulletPoints from './FeaturedBulletPoints.astro';
 ---
 
-<div class="card">
+<div class="card" id="event-card">
     <TextImage img={img} alt={alt} reverse=true>
         <h3>{title}</h3>
         <p>{text}</p>
@@ -21,10 +21,10 @@ import FeaturedBulletPoints from './FeaturedBulletPoints.astro';
     </TextImage>
 </div>
 
-<aside id="modal">
+<aside id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal">
         <TextImage img={img} alt={alt}>
-            <h2>{title.toUpperCase()}</h2>
+            <h2 id="modal-title">{title.toUpperCase()}</h2>
             <p>{text}</p>
             <FeaturedBulletPoints>
                 <BulletPoint icon="fa-solid fa-location-dot" text={place} />
@@ -35,7 +35,7 @@ import FeaturedBulletPoints from './FeaturedBulletPoints.astro';
             </FeaturedBulletPoints>
             <ButtonLink url={url} text="Prenota i biglietti" />
         </TextImage>
-        <span id="modal-close"><i class="fa-solid fa-xmark" set:html={icon("fa-solid fa-xmark")}></i></span>
+        <button type="button" id="modal-close" class="close" aria-label="Chiudi"><i class="fa-solid fa-xmark" set:html={icon("fa-solid fa-xmark")}></i></button>
     </div>
 </aside>
 
@@ -71,8 +71,12 @@ import FeaturedBulletPoints from './FeaturedBulletPoints.astro';
         padding: var(--space-s) 0;
         background: var(--white-3);
     }
-    .modal span {
+    .modal .close {
         position: absolute;
+        padding: 0;
+        border: none;
+        background: none;
+        line-height: 1;
         top: 0.625rem;
         right: 0.625rem;
         color: var(--pink-9);
@@ -92,7 +96,7 @@ import FeaturedBulletPoints from './FeaturedBulletPoints.astro';
             transform: translate(-50%, -50%);
             padding: var(--space-m);
         }
-        .modal span {
+        .modal .close {
             right: 1.25rem;
             font-size: 3.125rem;
         }
@@ -100,12 +104,14 @@ import FeaturedBulletPoints from './FeaturedBulletPoints.astro';
 </style>
 
 <script>
-    function toggleModal(modal) {
-        modal.style.display = (modal.style.display === 'flex') ? 'none' : 'flex';
-    }
+    import { createOverlay } from '../scripts/overlay';
 
-    // Add toggle modal event listeners
-    let modal = document.getElementById('modal');
-    document.getElementsByTagName('button')[0].addEventListener('click', () => toggleModal(modal));
-    document.getElementById('modal-close').addEventListener('click', () => toggleModal(modal));
+    const modal = document.getElementById('modal');
+    const closeButton = document.getElementById('modal-close');
+    const openButton = document.querySelector('#event-card button');
+    if (modal && closeButton && openButton) {
+        const popup = createOverlay(modal, closeButton, 'flex');
+        openButton.setAttribute('aria-haspopup', 'dialog');
+        openButton.addEventListener('click', () => popup.open(openButton as HTMLElement));
+    }
 </script>

@@ -4,8 +4,8 @@ import { Image } from 'astro:assets';
 import chiSiamoImage from '../assets/chi-siamo.jpg';
 ---
 
-<aside id="lightbox">
-    <span id="lightbox-close"><i class="fa-solid fa-xmark" set:html={icon("fa-solid fa-xmark")}></i></span>
+<aside id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ingrandita">
+    <button type="button" id="lightbox-close" class="close" aria-label="Chiudi"><i class="fa-solid fa-xmark" set:html={icon("fa-solid fa-xmark")}></i></button>
     <Image id="lightbox-image" src={chiSiamoImage} alt="Una foto di noi" />
 </aside>
 
@@ -27,8 +27,12 @@ import chiSiamoImage from '../assets/chi-siamo.jpg';
         left: 50%;
         transform: translate(-50%, -50%);
     }
-    span {
+    .close {
         position: absolute;
+        padding: 0;
+        border: none;
+        background: none;
+        line-height: 1;
         top: 1rem;
         right: 1rem;
         color: #ffffff;
@@ -41,7 +45,7 @@ import chiSiamoImage from '../assets/chi-siamo.jpg';
             width: auto;
             max-height: 90vh;
         }
-        span {
+        .close {
             right: 2rem;
             font-size: 3.125rem;
         }
@@ -49,18 +53,34 @@ import chiSiamoImage from '../assets/chi-siamo.jpg';
 </style>
 
 <script>
-    function toggleLightbox(lightbox) {
-        lightbox.style.display = (lightbox.style.display === 'block') ? 'none' : 'block';
+    import { createOverlay } from '../scripts/overlay';
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightbox-image') as HTMLImageElement | null;
+    const closeButton = document.getElementById('lightbox-close');
+    if (lightbox && lightboxImage && closeButton) {
+        const viewer = createOverlay(lightbox, closeButton);
+
+        // Photos in the page content open full screen, by click or keyboard (Enter / Space).
+        // Photos inside links (e.g. logos) keep working as links.
+        document.querySelectorAll<HTMLImageElement>('main img').forEach((img) => {
+            if (img.closest('a')) return;
+            const show = () => {
+                lightboxImage.src = img.currentSrc || img.src;
+                lightboxImage.alt = img.alt;
+                viewer.open(img);
+            };
+            img.tabIndex = 0;
+            img.setAttribute('role', 'button');
+            img.setAttribute('aria-label', `Ingrandisci: ${img.alt}`);
+            img.style.cursor = 'zoom-in';
+            img.addEventListener('click', show);
+            img.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    show();
+                }
+            });
+        });
     }
-
-    let lightbox = document.getElementById('lightbox');
-    let lightboxImage = document.getElementById('lightbox-image');
-    document.getElementById('lightbox-close').addEventListener('click', () => toggleLightbox(lightbox));
-    lightbox.addEventListener('onfocusout', () => toggleLightbox(lightbox));
-
-    document.querySelectorAll('img:not(#logo)').forEach(img => img.addEventListener('click', () => {
-        lightboxImage.src = img.src;
-        lightboxImage.alt = img.alt;
-        toggleLightbox(lightbox);
-    }));
 </script>

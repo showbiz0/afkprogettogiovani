@@ -26,6 +26,8 @@ jobs:
       - name: Install lftp
         run: sudo apt-get update && sudo apt-get install -y lftp
 
+      # Two passes: first CSS, JS, images and other files, then the HTML pages
+      # (and removal of old files), so a page is never online before its CSS.
       - name: Deploy over SFTP
         env:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
@@ -45,6 +47,12 @@ jobs:
             open -u $SFTP_USER, sftp://$SFTP_HOST:$SFTP_PORT;
             cd $REMOTE_DIR;
             pwd;
+            mirror --reverse --parallel=4 --verbose \
+              --exclude-glob '*.html' \
+              --exclude-glob .well-known/ \
+              --exclude-glob cgi-bin/ \
+              --exclude-glob stats/ \
+              ./dist .;
             mirror --reverse --delete --parallel=4 --verbose \
               --exclude-glob .well-known/ \
               --exclude-glob cgi-bin/ \

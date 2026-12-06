@@ -1,8 +1,10 @@
-// Import utilities from `astro:content`
-import { z, defineCollection } from 'astro:content';
-// Define a `type` and `schema` for each collection
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+// The content files stay in src/content/ (Pages CMS edits them there).
 const eventsCollection = defineCollection({
-    type: 'content',
+    loader: glob({ pattern: '**/*.md', base: './src/content/events' }),
     schema: ({ image }) => z.object({
         title: z.string(),
         text: z.string(),
@@ -14,7 +16,7 @@ const eventsCollection = defineCollection({
 // The single "next event" shown on the home page and on /eventi.
 // Edited from the CMS; `enabled: false` shows the "in arrivo" message instead.
 const upcomingCollection = defineCollection({
-    type: 'data',
+    loader: glob({ pattern: 'next.yml', base: './src/content/upcoming' }),
     schema: ({ image }) => z.object({
         enabled: z.boolean().default(false),
         title: z.string().optional(),
@@ -30,7 +32,7 @@ const upcomingCollection = defineCollection({
 });
 // The "Dicono di noi" cards, in display order. Edited from the CMS.
 const testimonialsCollection = defineCollection({
-    type: 'data',
+    loader: glob({ pattern: 'list.yml', base: './src/content/testimonials' }),
     schema: ({ image }) => z.object({
         items: z.array(z.object({
             title: z.string(),

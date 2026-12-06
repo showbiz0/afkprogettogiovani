@@ -1,39 +1,46 @@
 # AFK Progetto Giovani
 ### www.afkprogettogiovani.it
 
-## TODO
-TODO:
-- Aggiungere link PayPal
-- Aggiungere statuto AFK
-- Rendere video nell'hero più performante: https://blog.logrocket.com/optimizing-video-backgrounds-css-javascript/#making-video-backgrounds-performant
+Sito dell'associazione, fatto con [Astro](https://astro.build) e generato come sito statico.
 
-DONE:
-- Far funzionare autoplay su iOS
-- Aggiungere piu roba in dicono di noi
-- Ottimizzare tutti i video (anche quello di amici sostenitori, riducendolo, lazy loading, trasformandolo in webm...)
-- Aggiungere immagini eventi
-- Cambiare immagini per ogni page <Title /> (le scelgo io)
-- Rendere il link nella nav della pagina attuale rosa
-- Creare delle variabili CSS per tutti i padding, font size, color ecc.
-- Impostare bene la tipografia nel layout, regolare line-height, margin, padding ecc., ci dovrà (purtroppo) molto probabilmente essere h1 poi h2 poi h3 ecc.
-- Impostare cose usate ovunque nel layout, tipo img: max-width 100%
-- Negli elenchi a punti tipo I NOSTRI OBIETTIVI e event-card, rendere la roba icona-lista un componente e farlo meglio
-- Controllare tutte le pagine
-- Controllare tutti i componenti:
-    X BulletPoint
-    X Button
-    X ButtonLink
-    X CitationCard
-    X ContactInfo
-    X EventCard
-    X Footer
-    X Header
-    X Hero
-    X PageTitle
-    X PastEventCard
-- Lavorare al modale per EventCard
-- Nei pulsanti, fare in modo che si possa personalizzare l'icona usando class fa ecc. come nei bulletpoint, magari mettere predefinita nei props la freccia a destra
-- Inserire delle immagini al posto dei placeholder, anche la stessa immagine a caso, per vedere se funziona tutto correttamente
-- Ricontrollare tutte le pagine e tutti i componenti e ottimizzarli per mobile/desktop
-- Controllare robe inutilizzate negli import ecc.
-- Scegliere un valore giusto per @media screen and (min-width: 1000px) ovvero il breakpoint mobile/desktop
+## Sviluppo
+
+```bash
+npm install
+npm run dev      # sito in locale su http://localhost:4321
+npm run build    # genera il sito in dist/
+```
+
+## Pubblicazione
+
+Ogni push su `main` avvia la GitHub Action in `.github/workflows/deploy.yml`, che fa la build e carica `dist/` via SFTP nella cartella `httpdocs` del server.
+Il caricamento cancella dal server i file che non sono in `dist/`, tranne `.well-known/`, `cgi-bin/` e `stats/` (Matomo).
+
+## Contenuti modificabili da Pages CMS
+
+La configurazione è in `.pages.yml`. Ogni modifica fatta dal CMS è un commit su `main`, quindi va online da sola.
+
+| Nel CMS | File | Dove appare |
+| --- | --- | --- |
+| Prossimo evento | `src/content/upcoming/next.yml` | Home e /eventi |
+| Eventi | `src/content/events/*.md` | /eventi e pagine dei singoli eventi |
+| Dicono di noi | `src/content/testimonials/list.yml` | /dicono-di-noi |
+| QR code | `public/qrcode/destination.json` | Dove porta www.afkprogettogiovani.it/qrcode |
+
+## Statistiche (Matomo)
+
+Matomo è installato sul server in `httpdocs/stats/` (fuori dal repository) e si apre su www.afkprogettogiovani.it/stats/.
+Il codice di tracciamento è in `src/components/Analytics.astro`: niente cookie, attivo solo nella build di produzione.
+Le scansioni del QR code sono registrate lato server da `public/qrcode/index.php`.
+Se cambiano le impostazioni privacy di Matomo (anonimizzazione IP, durata dei dati), aggiorna anche `src/pages/privacy.astro`.
+
+## Video della home
+
+`public/hero.webm` (VP9) e `public/hero.mp4` (H.264, con `faststart`) sono lo stesso video; `public/hero-poster.webp` è il primo fotogramma.
+Se cambi il video, rigenera tutti e tre:
+
+```bash
+ffmpeg -i nuovo.mp4 -an -c:v libx264 -crf 26 -movflags +faststart public/hero.mp4
+ffmpeg -i public/hero.mp4 -an -c:v libvpx-vp9 -b:v 0 -crf 38 -row-mt 1 public/hero.webm
+ffmpeg -i public/hero.mp4 -frames:v 1 -q:v 2 poster.jpg   # poi convertilo in public/hero-poster.webp
+```

@@ -3,9 +3,24 @@ import ButtonLink from './ButtonLink.astro';
 ---
 
 <div class="hero">
-    <video autoplay muted loop playsinline>
-        <source src="/hero.mp4" />
+    <!-- No autoplay attribute: the script below starts it, unless the visitor
+         asked for reduced motion or data saving (then only the poster shows). -->
+    <video id="hero-video" muted loop playsinline preload="none" poster="/hero-poster.webp">
+        <source src="/hero.webm" type="video/webm" />
+        <source src="/hero.mp4" type="video/mp4" />
     </video>
+    <script is:inline>
+        (function () {
+            var video = document.getElementById('hero-video');
+            var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var saveData = navigator.connection && navigator.connection.saveData;
+            if (reduceMotion || saveData) return;
+            video.autoplay = true;
+            video.preload = 'auto';
+            var playing = video.play();
+            if (playing && playing.catch) playing.catch(function () {});
+        })();
+    </script>
     <div class="text">
         <h1>AFK PROGETTO GIOVANI</h1>
         <p>Amicizia, passione, cultura</p>

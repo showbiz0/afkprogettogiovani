@@ -1,9 +1,10 @@
 ---
-const { url, text, icon = "fa-solid fa-chevron-right", newtab = false } = Astro.props;
+import { icon } from '../icons';
+const { url, text, icon: iconName = "fa-solid fa-chevron-right", newtab = false } = Astro.props;
 ---
 
 <a class="bold" href={url} target={newtab && '_blank'} rel={newtab && 'noopener noreferrer'}>
-    {text} <i class={icon}></i>
+    {text} <i class={iconName} set:html={icon(iconName)}></i>
 </a>
 
 <style>

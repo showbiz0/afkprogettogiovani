@@ -1,27 +1,90 @@
 ---
-const { title } = Astro.props;
-
 import '@fontsource/russo-one';
 import '@fontsource/lato/400.css';
 import '@fontsource/lato/700.css';
 import '@fontsource/lato/400-italic.css';
-import '@fortawesome/fontawesome-free/css/all.min.css';
+
+import { getImage } from 'astro:assets';
 
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Lightbox from '../components/Lightbox.astro';
 import Analytics from '../components/Analytics.astro';
+
+const DEFAULT_DESCRIPTION = "AFK Progetto Giovani è un'associazione no-profit di Rho che offre ai giovani spazi per socializzare e inseguire le proprie passioni: teatro, musical, musica e cultura.";
+
+const {
+    title,
+    description = DEFAULT_DESCRIPTION,
+    // Share image: an imported image (resized here) or a path in /public.
+    image,
+    imageAlt = "AFK Progetto Giovani",
+    type = "website",
+    // Extra structured data (schema.org) for this page.
+    jsonLd,
+    noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+let imagePath = "/og-image.jpg";
+if (image && typeof image === "object") {
+    imagePath = (await getImage({ src: image, width: 1200, format: "jpeg" })).src;
+} else if (typeof image === "string") {
+    imagePath = image;
+}
+const imageUrl = new URL(imagePath, Astro.site);
+
+const organization = {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "@id": "https://www.afkprogettogiovani.it/#organization",
+    name: "AFK Progetto Giovani",
+    url: "https://www.afkprogettogiovani.it/",
+    logo: new URL("/icon-512.png", Astro.site).href,
+    description: DEFAULT_DESCRIPTION,
+    email: "newprojectafk@gmail.com",
+    taxID: "93556160153",
+    address: { "@type": "PostalAddress", addressLocality: "Rho", addressRegion: "MI", addressCountry: "IT" },
+    sameAs: [
+        "https://www.instagram.com/afk_progettogiovani/",
+        "https://www.facebook.com/AFKProgettoGiovani/",
+        "https://www.youtube.com/channel/UC4seJ5X99CnFXaUodTRskow",
+        "https://www.tiktok.com/@afk_progettogiovani",
+    ],
+};
+const structuredData = [organization, ...(jsonLd ? [jsonLd] : [])];
 ---
 
 <!doctype html>
 <html lang="it">
     <head>
         <meta charset="UTF-8" />
-        <meta name="description" content="AFK Progetto Giovani è un'associazione no-profit rhodense, nata per offrire nuove opportunità ai giovani per socializzare ed inseguire le proprie passioni." />
         <meta name="viewport" content="width=device-width" />
-        <link rel="icon" type="image/png" href="/favicon.png" />
-        <meta name="generator" content={Astro.generator} />
         <title>{title}</title>
+        <meta name="description" content={description} />
+        {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+
+        <link rel="icon" href="/favicon.ico" sizes="32x32" />
+        <link rel="icon" type="image/png" href="/favicon.png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <meta name="theme-color" content="#DD30B7" />
+        <link rel="sitemap" href="/sitemap-index.xml" />
+
+        <!-- How links look when shared (WhatsApp, Facebook, Instagram, Telegram...) -->
+        <meta property="og:site_name" content="AFK Progetto Giovani" />
+        <meta property="og:locale" content="it_IT" />
+        <meta property="og:type" content={type} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={imageUrl} />
+        <meta property="og:image:alt" content={imageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+
+        <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+        <meta name="generator" content={Astro.generator} />
         <Analytics />
     </head>
     <body>
@@ -80,6 +143,18 @@ import Analytics from '../components/Analytics.astro';
     }
     .section-light {
         background: var(--pink-1);
+    }
+
+    /* Icons (inline SVG, see src/icons.ts): sized by the font size, like the old icon font. */
+    i[class*="fa-"] {
+        display: inline-block;
+        font-style: normal;
+        line-height: 1;
+    }
+    .icon {
+        height: 1em;
+        overflow: visible;
+        vertical-align: -0.125em;
     }
 
     img, video {

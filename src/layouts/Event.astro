@@ -1,17 +1,48 @@
 ---
 const { frontmatter } = Astro.props;
 
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import PageTitle from '../components/PageTitle.astro';
+
+const longDate = frontmatter.date.toLocaleDateString("it-it", {day: "numeric", month: "long", year: "numeric"});
+
+// Search results cut descriptions around 155 characters: stop at a word.
+const description = frontmatter.text.length <= 155
+    ? frontmatter.text
+    : frontmatter.text.slice(0, 155).replace(/\s+\S*$/, "") + "…";
+
+const cover = frontmatter.gallery[0];
+const coverUrl = cover
+    ? new URL((await getImage({ src: cover, width: 1200, format: "jpeg" })).src, Astro.site).href
+    : undefined;
+
+const eventData = {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: frontmatter.title,
+    description: frontmatter.text,
+    startDate: frontmatter.date.toISOString().slice(0, 10),
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    eventStatus: "https://schema.org/EventScheduled",
+    location: { "@type": "Place", name: frontmatter.place, address: frontmatter.place },
+    ...(coverUrl && { image: [coverUrl] }),
+    organizer: { "@id": "https://www.afkprogettogiovani.it/#organization" },
+};
 ---
 
-<Layout title=`${frontmatter.title} - AFK Progetto Giovani`>
+<Layout
+    title={`${frontmatter.title}, ${longDate} - AFK Progetto Giovani`}
+    description={description}
+    image={cover}
+    imageAlt={`${frontmatter.title} - foto`}
+    jsonLd={eventData}
+>
     <main>
         <PageTitle title="FOTO EVENTI" img="/pagetitles/event-images.webp" />
         <section class="event-page-grid">
                 <h2>{frontmatter.title.toUpperCase()}</h2>
-                <p>{frontmatter.date.toLocaleDateString("it-it", {day: "numeric", month: "long", year: "numeric"})} - {frontmatter.place}</p>
+                <p>{longDate} - {frontmatter.place}</p>
                 <p>{frontmatter.text}</p>
                 <p>
                     {frontmatter.gallery.map((photo, i) => (

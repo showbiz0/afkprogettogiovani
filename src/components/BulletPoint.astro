@@ -1,9 +1,10 @@
 ---
-const {icon, text} = Astro.props;
+import { icon } from '../icons';
+const {icon: iconName, text} = Astro.props;
 ---
 
 <div>
-    <i class={icon}></i>
+    <i class={iconName} set:html={icon(iconName)}></i>
     <p class="bold">{text}</p>
 </div>
 

@@ -12,7 +12,10 @@ const events = (await getCollection("events")).sort((a, b) => Number(b.data.date
 const covers = await Promise.all(events.map((event) => getImage({ src: event.data.gallery[0], width: 800 })));
 ---
 
-<Layout title="Eventi - AFK Progetto Giovani">
+<Layout
+    title="Eventi - AFK Progetto Giovani"
+    description="I prossimi spettacoli e tutti gli eventi passati di AFK Progetto Giovani: musical, teatro e serate di beneficenza a Rho e dintorni, con le foto di ogni evento."
+>
     <main>
         <PageTitle title="EVENTI" img="/pagetitles/eventi.webp" />
         <UpcomingEvent />
@@ -22,7 +25,7 @@ const covers = await Promise.all(events.map((event) => getImage({ src: event.dat
                 {
                     events.map((event, i) => (
                         <PastEventCard
-                            url={`/events/${event.slug}`}
+                            url={`/events/${event.slug}/`}
                             title={event.data.title}
                             text={event.data.text.length > 75 ? event.data.text.slice(0, 75) + "..." : event.data.text}
                             date={event.data.date.toLocaleDateString("it-it", {day: "numeric", month: "long", year: "numeric"})}

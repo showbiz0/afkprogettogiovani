@@ -9,7 +9,10 @@ import { getEntry } from "astro:content";
 const testimonials = (await getEntry("testimonials", "list"))?.data.items ?? [];
 ---
 
-<Layout title="Dicono di noi - AFK Progetto Giovani">
+<Layout
+    title="Dicono di noi - AFK Progetto Giovani"
+    description="Articoli di giornale, testimonianze e messaggi del pubblico su AFK Progetto Giovani e i suoi spettacoli."
+>
     <main>
         <PageTitle
             title="DICONO DI NOI"

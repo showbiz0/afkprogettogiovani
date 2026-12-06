@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://www.afkprogettogiovani.it/sitemap-index.xml

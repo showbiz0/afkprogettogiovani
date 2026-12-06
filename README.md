@@ -44,3 +44,14 @@ ffmpeg -i nuovo.mp4 -an -c:v libx264 -crf 26 -movflags +faststart public/hero.mp
 ffmpeg -i public/hero.mp4 -an -c:v libvpx-vp9 -b:v 0 -crf 38 -row-mt 1 public/hero.webm
 ffmpeg -i public/hero.mp4 -frames:v 1 -q:v 2 poster.jpg   # poi convertilo in public/hero-poster.webp
 ```
+
+## Icone
+
+Le icone sono SVG di Font Awesome inseriti direttamente nella pagina (`src/icons.ts`), non il font intero.
+Per usare un'icona nuova, importala in `src/icons.ts` e aggiungila alla lista; poi si usa come prima, es. `icon="fa-solid fa-star"`.
+
+## SEO e condivisione
+
+Titolo, descrizione, immagine di condivisione e dati strutturati sono nel `<head>` di `src/layouts/Layout.astro`; ogni pagina passa i suoi (`title`, `description`, `image`).
+L'immagine di condivisione predefinita è `public/og-image.jpg`; le pagine degli eventi usano la prima foto della galleria.
+La sitemap (`/sitemap-index.xml`) è generata da `@astrojs/sitemap` a ogni build.

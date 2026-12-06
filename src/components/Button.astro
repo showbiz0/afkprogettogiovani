@@ -1,9 +1,10 @@
 ---
-const { text, icon = "fa-solid fa-chevron-right" } = Astro.props;
+import { icon } from '../icons';
+const { text, icon: iconName = "fa-solid fa-chevron-right" } = Astro.props;
 ---
 
 <button class="bold" type="button">
-    {text} <i class={icon}></i>
+    {text} <i class={iconName} set:html={icon(iconName)}></i>
 </button>
 
 <style>

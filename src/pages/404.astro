@@ -1,0 +1,39 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageTitle from "../components/PageTitle.astro";
+import ButtonLink from "../components/ButtonLink.astro";
+---
+
+<Layout
+    title="Pagina non trovata - AFK Progetto Giovani"
+    description="La pagina che cerchi non esiste o è stata spostata."
+    noindex
+>
+    <main>
+        <PageTitle title="OPS!" img="/pagetitles/contatti.webp" />
+        <section class="section-light not-found">
+            <h2>QUESTA PAGINA NON ESISTE</h2>
+            <p>Forse il link è sbagliato, oppure la pagina è stata spostata.</p>
+            <div class="links">
+                <ButtonLink url="/" text="Torna alla home" />
+                <ButtonLink url="/eventi/" text="Guarda gli eventi" />
+            </div>
+        </section>
+    </main>
+</Layout>
+
+<style>
+    .not-found {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-m);
+        text-align: center;
+    }
+    .links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--space-s);
+    }
+</style>

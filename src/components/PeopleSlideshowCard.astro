@@ -1,4 +1,5 @@
 ---
+import { icon } from '../icons';
 const { people } = Astro.props;
 
 import { Image } from 'astro:assets';
@@ -6,8 +7,8 @@ import { Image } from 'astro:assets';
 
 <people-slideshow-card class="people-slideshow-card" data-people={people}>
     <Image id="person-image" src={JSON.parse(people)[0].img} alt={JSON.parse(people)[0].alt} />
-    <span id="previous"><i class="fa-solid fa-circle-chevron-left"></i></span>
-    <span id="next"><i class="fa-solid fa-circle-chevron-right"></i></span>
+    <span id="previous"><i class="fa-solid fa-circle-chevron-left" set:html={icon("fa-solid fa-circle-chevron-left")}></i></span>
+    <span id="next"><i class="fa-solid fa-circle-chevron-right" set:html={icon("fa-solid fa-circle-chevron-right")}></i></span>
     <div class="info">
         <h3 id="person-name">{JSON.parse(people)[0].name}</h3>
         <p id="person-role" class="italic">{JSON.parse(people)[0].role}</p>

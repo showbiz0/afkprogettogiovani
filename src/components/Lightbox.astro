@@ -1,10 +1,11 @@
 ---
+import { icon } from '../icons';
 import { Image } from 'astro:assets';
 import chiSiamoImage from '../assets/chi-siamo.jpg';
 ---
 
 <aside id="lightbox">
-    <span id="lightbox-close"><i class="fa-solid fa-xmark"></i></span>
+    <span id="lightbox-close"><i class="fa-solid fa-xmark" set:html={icon("fa-solid fa-xmark")}></i></span>
     <Image id="lightbox-image" src={chiSiamoImage} alt="Una foto di noi" />
 </aside>
 

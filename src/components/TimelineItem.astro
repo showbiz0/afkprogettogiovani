@@ -1,9 +1,10 @@
 ---
+import { icon } from '../icons';
 const { title, text } = Astro.props;
 ---
 
 <div>
-    <h3><i class="fa-solid fa-calendar"></i> {title}</h3>
+    <h3><i class="fa-solid fa-calendar" set:html={icon("fa-solid fa-calendar")}></i> {title}</h3>
     <p>{text}</p>
 </div>
 

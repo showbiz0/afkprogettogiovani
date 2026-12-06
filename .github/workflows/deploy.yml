@@ -48,5 +48,6 @@ jobs:
             mirror --reverse --delete --parallel=4 --verbose \
               --exclude-glob .well-known/ \
               --exclude-glob cgi-bin/ \
+              --exclude-glob stats/ \
               ./dist .
           "

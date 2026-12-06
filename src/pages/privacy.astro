@@ -1,0 +1,109 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageTitle from "../components/PageTitle.astro";
+
+const lastUpdated = "6 dicembre 2026";
+---
+
+<Layout title="Privacy Policy - AFK Progetto Giovani">
+    <main>
+        <PageTitle title="PRIVACY" img="/pagetitles/contatti.webp" />
+        <section class="section-light">
+            <article class="policy">
+                <p><em>Ultimo aggiornamento: {lastUpdated}</em></p>
+
+                <p>
+                    Questa pagina spiega quali dati personali vengono trattati quando visiti
+                    www.afkprogettogiovani.it, ai sensi dell'art. 13 del Regolamento UE 2016/679 (GDPR).
+                </p>
+
+                <h2>Titolare del trattamento</h2>
+                <p>
+                    AFK Progetto Giovani, C.F. 93556160153.<br />
+                    Email: <a href="mailto:newprojectafk@gmail.com">newprojectafk@gmail.com</a>
+                </p>
+
+                <h2>Nessun cookie di profilazione</h2>
+                <p>
+                    Questo sito non usa cookie di profilazione né cookie di statistica. Per questo motivo
+                    non ti viene mostrato alcun banner per il consenso.
+                </p>
+
+                <h2>Quali dati raccogliamo e perché</h2>
+
+                <h3>Log del server</h3>
+                <p>
+                    Come tutti i siti web, il server che ospita il sito registra automaticamente alcune
+                    informazioni tecniche a ogni visita: indirizzo IP, data e ora, pagina richiesta, tipo di
+                    browser e sistema operativo. Questi dati servono a far funzionare il sito e a
+                    proteggerlo da abusi, e sono conservati dal nostro fornitore di hosting per il tempo
+                    strettamente necessario.<br />
+                    Base giuridica: legittimo interesse (art. 6.1.f GDPR).
+                </p>
+
+                <h3>Statistiche di visita (Matomo)</h3>
+                <p>
+                    Per capire quante persone visitano il sito e quali pagine sono più lette usiamo
+                    Matomo, installato sul nostro server: i dati non vengono condivisi con terze parti.
+                    Matomo è configurato senza cookie e con l'indirizzo IP anonimizzato (gli ultimi due
+                    byte vengono rimossi), quindi non ci permette di identificarti. I dati vengono usati
+                    solo in forma aggregata e cancellati dopo 13 mesi.<br />
+                    Base giuridica: legittimo interesse (art. 6.1.f GDPR).
+                </p>
+
+                <h3>Video di YouTube</h3>
+                <p>
+                    Alcune pagine contengono video di YouTube (Google Ireland Ltd.) in modalità
+                    "privacy avanzata" (youtube-nocookie.com). Al caricamento della pagina il tuo browser
+                    si collega ai server di Google, che riceve il tuo indirizzo IP. Se avvii la
+                    riproduzione, YouTube può impostare cookie e raccogliere dati secondo la propria
+                    <a href="https://policies.google.com/privacy" rel="noopener">informativa sulla privacy</a>.
+                </p>
+
+                <h3>Quando ci contatti</h3>
+                <p>
+                    Se ci scrivi via email o WhatsApp, o ti iscrivi a un evento tramite i moduli Google
+                    Forms che pubblichiamo, usiamo i dati che ci fornisci solo per risponderti e per
+                    organizzare l'evento. Questi servizi sono gestiti da terzi (Google, WhatsApp/Meta) e
+                    trattano i dati secondo le proprie informative.<br />
+                    Base giuridica: esecuzione di misure richieste dall'interessato (art. 6.1.b GDPR).
+                </p>
+
+                <h3>Link esterni</h3>
+                <p>
+                    Il sito contiene link ai nostri profili social (Instagram, Facebook, TikTok, YouTube) e
+                    ad altri siti. Una volta aperti, si applicano le informative di quei siti.
+                </p>
+
+                <h2>I tuoi diritti</h2>
+                <p>
+                    In qualsiasi momento puoi chiederci di accedere ai tuoi dati, correggerli,
+                    cancellarli, limitarne il trattamento o opporti al trattamento (artt. 15–22 GDPR),
+                    scrivendo a <a href="mailto:newprojectafk@gmail.com">newprojectafk@gmail.com</a>.
+                    Hai anche il diritto di presentare un reclamo al
+                    <a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>.
+                </p>
+            </article>
+        </section>
+    </main>
+</Layout>
+
+<style>
+    .policy {
+        max-width: 50rem;
+        margin: 0 auto;
+        padding: var(--space-l) var(--space-m);
+    }
+    .policy p {
+        margin-bottom: var(--space-s);
+    }
+    .policy h2 {
+        margin-top: var(--space-l);
+    }
+    .policy h3 {
+        margin-top: var(--space-m);
+    }
+    .policy a {
+        text-decoration: underline;
+    }
+</style>

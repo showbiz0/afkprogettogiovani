@@ -1,0 +1,26 @@
+---
+// Self-hosted Matomo tracking.
+// Matomo lives on the same server, in httpdocs/stats/ (excluded from the
+// deploy's --delete in .github/workflows). Change these if you install it elsewhere.
+const MATOMO_URL = '/stats/';
+const SITE_ID = '1';
+
+// Only track the real site, not `astro dev`.
+const enabled = import.meta.env.PROD;
+---
+
+{enabled && (
+    <script is:inline define:vars={{ MATOMO_URL, SITE_ID }}>
+        var _paq = (window._paq = window._paq || []);
+        // No cookies: no consent banner needed under GDPR.
+        _paq.push(['disableCookies']);
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
+        _paq.push(['setTrackerUrl', MATOMO_URL + 'matomo.php']);
+        _paq.push(['setSiteId', SITE_ID]);
+        var g = document.createElement('script');
+        g.async = true;
+        g.src = MATOMO_URL + 'matomo.js';
+        document.head.appendChild(g);
+    </script>
+)}

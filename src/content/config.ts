@@ -28,8 +28,22 @@ const upcomingCollection = defineCollection({
         alt: z.string().optional()
     })
 });
+// The "Dicono di noi" cards, in display order. Edited from the CMS.
+const testimonialsCollection = defineCollection({
+    type: 'data',
+    schema: ({ image }) => z.object({
+        items: z.array(z.object({
+            title: z.string(),
+            text: z.string(),
+            url: z.string(),
+            logo: image().optional(),
+            alt: z.string().optional()
+        })).default([])
+    })
+});
 // Export a single `collections` object to register your collection(s)
 export const collections = {
     events: eventsCollection,
     upcoming: upcomingCollection,
+    testimonials: testimonialsCollection,
 };

@@ -1,7 +1,14 @@
 media:
-  input: src/assets/events
-  output: ../../assets/events
-  extensions: [jpg, jpeg, png, webp]
+  - name: events
+    label: Foto eventi
+    input: src/assets/events
+    output: ../../assets/events
+    extensions: [jpg, jpeg, png, webp]
+  - name: testimonials
+    label: Loghi "Dicono di noi"
+    input: src/assets/testimonials
+    output: ../../assets/testimonials
+    extensions: [jpg, jpeg, png, webp]
 
 content:
   - name: upcoming
@@ -81,3 +88,55 @@ content:
         list:
           min: 1
         required: true
+
+  - name: testimonials
+    label: Dicono di noi
+    type: file
+    path: src/content/testimonials/list.yml
+    format: yaml
+    fields:
+      - name: items
+        label: Articoli e citazioni (nell'ordine in cui appaiono sul sito)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+        fields:
+          - name: title
+            label: Titolo
+            type: string
+            required: true
+          - name: text
+            label: Estratto
+            type: text
+            required: true
+          - name: url
+            label: Link al pulsante "Leggi tutto"
+            type: string
+            required: true
+            pattern:
+              regex: '^https?://\S+$'
+              message: Inserisci un link completo, che inizi con https://
+          - name: logo
+            label: Logo della testata (facoltativo)
+            type: image
+            options:
+              media: testimonials
+          - name: alt
+            label: Nome della testata (per chi non vede il logo)
+            type: string
+
+  - name: qrcode
+    label: QR code
+    type: file
+    path: public/qrcode/destination.json
+    format: json
+    fields:
+      - name: url
+        label: Dove porta il QR code (www.afkprogettogiovani.it/qrcode)
+        type: string
+        required: true
+        pattern:
+          regex: '^https?://\S+$'
+          message: Inserisci un link completo, che inizi con https://

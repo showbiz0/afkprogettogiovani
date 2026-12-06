@@ -1,8 +1,13 @@
 <?php
-// QR code landing: records the scan in Matomo, then redirects to the Google Form.
+// QR code landing: records the scan in Matomo, then redirects.
 // Tracking happens server-side, so ad blockers can't stop it and nothing waits on it for long.
+// The destination is set in destination.json, editable from Pages CMS ("QR code").
 
-$destination = 'https://docs.google.com/forms/d/e/1FAIpQLSdTDM20ShDmIQAcP9B1L1YC-UmAlT-XEC4RdNvX3y_2H1i9AA/viewform';
+$destination = 'https://www.afkprogettogiovani.it/';
+$config = json_decode((string) @file_get_contents(__DIR__ . '/destination.json'), true);
+if (is_array($config) && isset($config['url']) && preg_match('#^https?://\S+$#', trim($config['url']))) {
+    $destination = trim($config['url']);
+}
 
 $matomoUrl = 'https://www.afkprogettogiovani.it/stats/matomo.php';
 $siteId = 1;
